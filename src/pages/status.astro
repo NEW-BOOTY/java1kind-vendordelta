@@ -1,0 +1,29 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../layouts/Base.astro';
+import status from '../data/status.json';
+---
+<Base title="Public monitoring status" description="Live monitoring status for every vendor VendorDelta tracks: last successful check, document status, and evidence snapshot counts.">
+  <h1>Public monitoring status</h1>
+  <p>Generated from the VendorDelta monitoring database at {status.generated_at}.
+     Overall coverage OK: <strong>{status.coverage_ok_pct}%</strong>.</p>
+  <p><em>{status.monitoring_limitations}</em></p>
+  <table>
+    <tr><th>Vendor</th><th>Document</th><th>Last checked</th><th>Status</th><th>Snapshots</th></tr>
+    {status.vendors.map((v) => v.documents.map((d) => (
+      <tr>
+        <td><a href={`/vendors/${v.id}`}>{v.name}</a></td>
+        <td>{d.category}</td>
+        <td>{d.last_checked_at ?? 'never'}</td>
+        <td>{d.last_status ?? 'not checked'}</td>
+        <td>{v.snapshots}</td>
+      </tr>
+    )))}
+  </table>
+  <h2>Verified changes</h2>
+  {status.verified_changes.length === 0
+    ? <p>No changes have passed review for publication yet. Detections under review — and detections rejected as false positives — are never published as findings.</p>
+    : <ul>{status.verified_changes.map((c) => (
+        <li>{c.detected_at} — {c.vendor_name}: {c.classification}</li>
+      ))}</ul>}
+</Base>

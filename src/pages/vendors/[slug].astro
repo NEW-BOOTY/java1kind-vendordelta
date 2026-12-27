@@ -1,0 +1,53 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+import registry from '../../../data/vendors.json';
+import statusData from '../../data/status.json';
+
+export function getStaticPaths() {
+  return registry.vendors.map((v) => ({ params: { slug: v.id }, props: { vendor: v } }));
+}
+const { vendor } = Astro.props;
+const live = statusData.vendors.find((v) => v.id === vendor.id);
+const changes = statusData.verified_changes.filter((c) => c.vendor_id === vendor.id);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${vendor.name} — Subprocessor and Compliance Change History`,
+  url: `https://vendordelta.quotiesai.com/vendors/${vendor.id}`,
+  about: { '@type': 'Organization', name: vendor.name, url: vendor.website },
+};
+---
+<Base title={`${vendor.name} — subprocessor and compliance change history`}
+  description={`VendorDelta monitors ${vendor.name}'s public compliance documents for subprocessor, privacy, and DPA changes, with SHA-256 evidence.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <h1>{vendor.name} — Subprocessor and Compliance Change History</h1>
+  <p>Official site: <a href={vendor.website}>{vendor.website}</a></p>
+  <h2>Documents monitored</h2>
+  <ul>
+    {vendor.documents.map((d) => (
+      <li>{d.category}: <a href={d.url}>{d.url}</a></li>
+    ))}
+  </ul>
+  <p>Verification status: {vendor.verification_status} (verified {registry.verification_date}).</p>
+  {live && (
+    <section>
+      <h2>Monitoring status</h2>
+      <ul>
+        <li>Latest successful check: {live.latest_successful_check ?? 'not yet checked'}</li>
+        <li>Evidence snapshots stored: {live.snapshots}</li>
+        <li>Latest evidence hash: <code>{live.latest_evidence_hash ? live.latest_evidence_hash.slice(0, 16) + '…' : '—'}</code></li>
+        {live.documents.map((d) => (
+          <li>{d.category}: last checked {d.last_checked_at ?? 'never'} — {d.last_status ?? 'not checked'}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <h2>Verified change history</h2>
+  {changes.length === 0
+    ? <p>No changes for {vendor.name} have passed review for publication yet. VendorDelta publishes a change only when it is backed by a stored evidence record (source URL, retrieval timestamp, SHA-256 hash) and has passed review.</p>
+    : <ul>{changes.map((c) => (
+        <li>{c.detected_at} — {c.classification} ({c.signals.join(', ')})</li>
+      ))}</ul>}
+  <p><a href="/pricing">Monitor {vendor.name} with VendorDelta</a> · <a href="/status">All monitoring status</a></p>
+</Base>

@@ -1,0 +1,1 @@
+{"dependencies":{"astro":"^4.16.0"},"description":"VendorDelta — vendor compliance change monitoring by JAVA1KIND. Copyright © 2026 Devin B. Royal. All Rights Reserved.","name":"vendordelta","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"version":"1.0.0"}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vendordelta.quotiesai.com/sitemap.xml

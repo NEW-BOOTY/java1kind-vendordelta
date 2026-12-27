@@ -1,0 +1,11 @@
+-- Copyright © 2026 Devin B. Royal. All Rights Reserved.
+-- VendorDelta D1/SQLite schema (canonical copy; the engine applies the same
+-- DDL from engine/vendordelta/store.py SCHEMA on startup).
+-- Tables: vendors, documents, snapshots, evidence, changes, orgs, users,
+-- sessions, watchlist, notification_prefs, notifications, billing_events,
+-- subscriptions, jobs, audit_log.
+-- Tenant rule: every customer-scoped table carries org_id and every query
+-- filters on it. billing_events.provider_event_id is PRIMARY KEY for
+-- idempotent webhook processing. notifications.dedupe_key is UNIQUE.
+-- See engine/vendordelta/store.py for the executable DDL.
+-- Copyright © 2026 Devin B. Royal. All Rights Reserved.

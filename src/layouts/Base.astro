@@ -1,0 +1,49 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Analytics from '../components/Analytics.astro';
+const { title, description } = Astro.props;
+const site = 'https://vendordelta.quotiesai.com';
+const canonical = new URL(Astro.url.pathname, site).toString();
+const desc = description ?? 'VendorDelta monitors public vendor subprocessor, privacy, and DPA documents, detects meaningful changes, and keeps SHA-256 compliance evidence.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'VendorDelta',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: site,
+  description: desc,
+  offers: [
+    { '@type': 'Offer', name: 'Starter', price: '19', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Team', price: '49', priceCurrency: 'USD' },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — VendorDelta</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VendorDelta" />
+    <meta property="og:title" content={`${title} — VendorDelta`} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <Analytics />
+  </head>
+  <body>
+    <nav>
+      <a href="/">VendorDelta</a> · <a href="/pricing">Pricing</a> · <a href="/vendors">Vendors</a> · <a href="/status">Monitoring status</a> · <a href="/demo">Demo</a> · <a href="/support">Support</a>
+    </nav>
+    <main><slot /></main>
+    <footer>
+      <p>© 2026 VendorDelta. All rights reserved.</p>
+      <p><em>VendorDelta provides monitoring evidence only. It does not certify SOC 2, ISO 27001, GDPR, or any other compliance status.</em></p>
+    </footer>
+  </body>
+</html>

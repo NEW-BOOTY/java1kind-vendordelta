@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-10-27T18:32:46+00:00",
+  "coverage_ok_pct": 100.0,
+  "vendors": [
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "website": "https://www.airtable.com",
+      "verification_status": "verified_200_subprocessor_mention",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://www.airtable.com/subprocessors",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "ok_no_change"
+        }
+      ],
+      "snapshots": 1,
+      "latest_evidence_hash": "7521184824495a0fb7605c31648995ff5b364fc3608edb82359d483f27d970f3",
+      "latest_successful_check": "2026-10-27T17:42:48+00:00"
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "website": "https://aws.amazon.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://aws.amazon.com/compliance/sub-processors/",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "not_modified"
+        }
+      ],
+      "snapshots": 1,
+      "latest_evidence_hash": "a0dc10add61d1382dee3786504b0ad0124ae35c34e04e01d0f6433da16a1ff87",
+      "latest_successful_check": "2026-10-27T17:42:48+00:00"
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian",
+      "website": "https://www.atlassian.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://www.atlassian.com/legal/sub-processors",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "ok"
+        }
+      ],
+      "snapshots": 2,
+      "latest_evidence_hash": "3865ee93c1bca127c79a16596cc6396b2eccd566bd4677211c169c10ef9f2798",
+      "latest_successful_check": "2026-10-27T18:10:40+00:00"
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "website": "https://www.datadoghq.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://www.datadoghq.com/legal/subprocessors/",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "not_modified"
+        }
+      ],
+      "snapshots": 1,
+      "latest_evidence_hash": "7716ec82ef7930055795fa9fca1fe0f1f6547a646342b277785043c27a088b19",
+      "latest_successful_check": "2026-10-27T17:42:48+00:00"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "website": "https://github.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors-and-cookies",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "ok_no_change"
+        }
+      ],
+      "snapshots": 1,
+      "latest_evidence_hash": "e51f28199413d7cb9a90c364bf560a19bbed7932e33200fc663bc069980dbd41",
+      "latest_successful_check": "2026-10-27T17:42:48+00:00"
+    },
+    {
+      "id": "google-cloud",
+      "name": "Google Cloud",
+      "website": "https://cloud.google.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://cloud.google.com/terms/subprocessors",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "ok_no_change"
+        }
+      ],
+      "snapshots": 1,
+      "latest_evidence_hash": "52aebb6c26316225ef2fd7ba519d57d73ebeb35700aaf7eae5040df1af3e2802",
+      "latest_successful_check": "2026-10-27T17:42:48+00:00"
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "website": "https://www.hubspot.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://legal.hubspot.com/sub-processors-page",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "ok_no_change"
+        }
+      ],
+      "snapshots": 1,
+      "latest_evidence_hash": "8ddfbd391d5f31f216d330356d8dbf44d0da7662ae1dea61e2af79dfc53e54ad",
+      "latest_successful_check": "2026-10-27T17:42:48+00:00"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "website": "https://www.microsoft.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "privacy",
+          "url": "https://www.microsoft.com/en-us/trust-center/privacy/data-access",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "ok"
+        }
+      ],
+      "snapshots": 2,
+      "latest_evidence_hash": "d59364eb9dc50701035145b1853fb65715e8e94e3c72fbdccd42f8c1b1758737",
+      "latest_successful_check": "2026-10-27T18:10:40+00:00"
+    },
+    {
+      "id": "pagerduty",
+      "name": "PagerDuty",
+      "website": "https://www.pagerduty.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://www.pagerduty.com/subprocessors/",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "ok_no_change"
+        }
+      ],
+      "snapshots": 1,
+      "latest_evidence_hash": "a3320262c55709bf8eb53c22df271806424f9bb4132d9c239186c58912c5a9ee",
+      "latest_successful_check": "2026-10-27T17:42:48+00:00"
+    },
+    {
+      "id": "twilio",
+      "name": "Twilio",
+      "website": "https://www.twilio.com",
+      "verification_status": "verified_200_subprocessor_content",
+      "robots_status": "allowed",
+      "documents": [
+        {
+          "category": "subprocessors",
+          "url": "https://www.twilio.com/en-us/legal/sub-processors",
+          "last_checked_at": "2026-10-27T18:10:40+00:00",
+          "last_status": "ok_no_change"
+        }
+      ],
+      "snapshots": 1,
+      "latest_evidence_hash": "9b8458696f0070d4947c979ecf4994a1bba2856dd55076d4138ad9ed24c34362",
+      "latest_successful_check": "2026-10-27T17:42:48+00:00"
+    }
+  ],
+  "verified_changes": [],
+  "monitoring_limitations": "Static-fetch monitoring only: JavaScript-rendered documents are not monitored. Pages show only changes that passed human review (review_status = verified)."
+}

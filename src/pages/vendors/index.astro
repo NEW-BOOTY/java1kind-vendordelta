@@ -1,0 +1,15 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+import registry from '../../../data/vendors.json';
+const vendors = registry.vendors;
+---
+<Base title="Monitored vendors">
+  <h1>Monitored vendor directory</h1>
+  <p>Every vendor below was verified live on {registry.verification_date}: the listed document URL returned HTTP 200 with subprocessor content present. Vendors that could not be verified are listed in the registry's exclusion notes, never silently included.</p>
+  <ul>
+    {vendors.map((v) => (
+      <li><a href={`/vendors/${v.id}`}>{v.name}</a> — {v.documents.map((d) => d.category).join(', ')}</li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,41 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Guided demonstration" description="A labeled synthetic demonstration of VendorDelta: a monitored vendor page, a detected subprocessor change, the alert, and the evidence record.">
+  <h1>Guided demonstration</h1>
+  <p><strong>SYNTHETIC DEMONSTRATION — the vendor, documents, and change below are
+     fixtures created for this demo. They are not a real vendor incident.</strong></p>
+
+  <h2>1. A monitored vendor</h2>
+  <p>“Acme Hosting (synthetic)” — subprocessor page monitored daily.</p>
+
+  <h2>2. The document before</h2>
+  <pre>Sub-processors
+Acme Hosting is a sub-processor. Data processed in the EU.
+We retain data for 30 days.</pre>
+
+  <h2>3. The document after — a verified change</h2>
+  <pre>Sub-processors
+Acme Hosting is a sub-processor. Data processed in the EU.
+NewCorp Analytics is a sub-processor. Data processed in the US.
+We retain data for 30 days.</pre>
+
+  <h2>4. Classification</h2>
+  <p>VendorDelta classifies this as <strong>MATERIAL_CHANGE</strong>
+     (signal: <code>subprocessor_change</code>) — a new sub-processor with a new
+     processing location. Cosmetic edits are classified separately and never alert.</p>
+
+  <h2>5. The customer notification</h2>
+  <pre>Subject: [VendorDelta] Material change — Acme Hosting (synthetic)
+A new sub-processor was added. Source: the vendor's official subprocessor page.
+Evidence: SHA-256 hashes of both versions and a snapshot reference are in your
+change history and monthly evidence package.</pre>
+
+  <h2>6. The evidence record</h2>
+  <p>Every detection stores the source URL, retrieval timestamp, previous and
+     current SHA-256 hashes, the classification, and a tamper-evident Git
+     snapshot reference. Monthly packages export in JSON, CSV, HTML, and PDF.</p>
+
+  <p><a href="/pricing">Monitor your real vendors</a> · <a href="/status">See live monitoring status</a></p>
+</Base>
